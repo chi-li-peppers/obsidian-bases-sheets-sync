@@ -16,7 +16,7 @@ export class BasesSheetsSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    containerEl.createEl("h2", { text: "Bases Sheets Sync Settings" });
+    new Setting(containerEl).setName("Bases Sheets Sync").setHeading();
 
     const profile = this.plugin.getActiveProfile();
 
@@ -144,7 +144,7 @@ export class BasesSheetsSettingTab extends PluginSettingTab {
           })
       );
 
-    containerEl.createEl("h3", { text: "Column Mappings" });
+    new Setting(containerEl).setName("Column mappings").setHeading();
 
     profile.mappings.forEach((m, index) => {
       new Setting(containerEl)

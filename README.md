@@ -2,6 +2,10 @@
 
 Two-way synchronization between **Obsidian Bases** notes (frontmatter properties) and **Google Sheets**.
 
+![Bases Sheets Sync Preview](docs/bases-sheets-preview.png)
+
+![Bases Sheets Sync Settings](docs/bases-sheets-settings.png)
+
 ## Features
 
 - **No Google Cloud Console Required (Quick Mode)**: Connect any Google Sheet in 1 minute using the built-in Google Apps Script template.

@@ -108,9 +108,13 @@ export default class BasesSheetsSyncPlugin extends Plugin {
 
   private async ensureFolder(folderPath: string): Promise<void> {
     if (!folderPath) return;
-    const normalized = normalizePath(folderPath);
-    if (!this.app.vault.getAbstractFileByPath(normalized)) {
-      await this.app.vault.createFolder(normalized);
+    const parts = normalizePath(folderPath).split("/").filter(Boolean);
+    let current = "";
+    for (const part of parts) {
+      current = current ? `${current}/${part}` : part;
+      if (!this.app.vault.getAbstractFileByPath(current)) {
+        await this.app.vault.createFolder(current);
+      }
     }
   }
 

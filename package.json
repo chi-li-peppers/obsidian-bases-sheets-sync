@@ -1,6 +1,6 @@
 {
   "name": "obsidian-bases-sheets-sync",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Two-way sync between Obsidian Bases notes and Google Sheets. Pull rows into notes, push property updates, and preview conflicts.",
   "main": "main.js",
   "scripts": {

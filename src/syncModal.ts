@@ -85,11 +85,13 @@ export class SyncPreviewModal extends Modal {
     cancelBtn.addEventListener("click", () => this.close());
 
     const runBtn = footer.createEl("button", { text: "Apply Sync", cls: "mod-cta" });
-    runBtn.addEventListener("click", async () => {
-      runBtn.disabled = true;
-      runBtn.setText("Syncing...");
-      await this.onConfirm(this.plan);
-      this.close();
+    runBtn.addEventListener("click", () => {
+      void (async () => {
+        runBtn.disabled = true;
+        runBtn.setText("Syncing...");
+        await this.onConfirm(this.plan);
+        this.close();
+      })();
     });
   }
 }

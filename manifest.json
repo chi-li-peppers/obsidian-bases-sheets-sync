@@ -1,9 +1,9 @@
 {
   "id": "bases-sheets-sync",
   "name": "Bases Sheets Sync",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.9.0",
-  "description": "Two-way sync between Obsidian Bases and Google Sheets. Pull rows into notes, push frontmatter updates, and preview conflicts.",
+  "description": "Two-way sync between Bases and Google Sheets. Pull rows into notes, push frontmatter updates, and preview conflicts.",
   "author": "David",
   "authorUrl": "https://github.com/chi-li-peppers",
   "isDesktopOnly": false,

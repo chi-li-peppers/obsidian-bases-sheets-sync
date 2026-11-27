@@ -141,30 +141,36 @@ export default class BasesSheetsSyncPlugin extends Plugin {
             ? existing
             : await this.app.vault.create(filePath, "");
 
-        await this.app.fileManager.processFrontMatter(file, (fm) => {
-          fm[profile.keyProperty] = item.key;
-          for (const m of profile.mappings) {
-            const val = coercePropertyValue(item.remoteCells?.[m.sheetColumn], m.type);
-            if (val !== undefined) {
-              fm[m.propertyName] = val;
-            }
-          }
-        });
-        notesCreated++;
-      } else if (item.action === "update-note" && item.filePath && item.remoteCells) {
-        const file = this.app.vault.getAbstractFileByPath(item.filePath);
-        if (file instanceof TFile) {
-          await this.app.fileManager.processFrontMatter(file, (fm) => {
+        await this.app.fileManager.processFrontMatter(
+          file,
+          (fm: Record<string, unknown>) => {
             fm[profile.keyProperty] = item.key;
             for (const m of profile.mappings) {
               const val = coercePropertyValue(item.remoteCells?.[m.sheetColumn], m.type);
               if (val !== undefined) {
                 fm[m.propertyName] = val;
-              } else {
-                delete fm[m.propertyName];
               }
             }
-          });
+          }
+        );
+        notesCreated++;
+      } else if (item.action === "update-note" && item.filePath && item.remoteCells) {
+        const file = this.app.vault.getAbstractFileByPath(item.filePath);
+        if (file instanceof TFile) {
+          await this.app.fileManager.processFrontMatter(
+            file,
+            (fm: Record<string, unknown>) => {
+              fm[profile.keyProperty] = item.key;
+              for (const m of profile.mappings) {
+                const val = coercePropertyValue(item.remoteCells?.[m.sheetColumn], m.type);
+                if (val !== undefined) {
+                  fm[m.propertyName] = val;
+                } else {
+                  delete fm[m.propertyName];
+                }
+              }
+            }
+          );
           notesUpdated++;
         }
       } else if (
@@ -184,7 +190,8 @@ export default class BasesSheetsSyncPlugin extends Plugin {
   }
 
   async loadSettings(): Promise<void> {
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    const data = (await this.loadData()) as Partial<BasesSheetsSettings> | null;
+    this.settings = Object.assign({}, DEFAULT_SETTINGS, data);
   }
 
   async saveSettings(): Promise<void> {
